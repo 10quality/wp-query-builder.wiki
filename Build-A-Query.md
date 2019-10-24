@@ -2,7 +2,7 @@ The [QueryBuilder](https://github.com/10quality/wp-query-builder/wiki/Query-Buil
 
 ## How to build
 
-Every method in the class can be used in chain to provide a consistent and clean code or can be used independently to provide versatility when building complex queries.
+Every method in the class can be used in a chain to provide a consistent and clean code or can be used independently to provide versatility when building complex queries.
 
 ```php
 // Single method calling
@@ -56,3 +56,126 @@ $builder->select( 'tc.*' )
 ```
 *NOTE:* The previous statement will not add the prefix to `table_c`, instead, it is using a variable containing other custom prefix. For example, if `$other_prefix` value is *other_*, the table name used in the built query would be `other_table_c`.
 
+### Join Statement
+
+`join( $table, $args, $left = false, $add_prefix = true )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$table* | `string` | Join table name. |
+| *$args* | `array` | Join arguments. A collection of arrays with different arguments |
+| *$left* | `bool` | Flag that inidicates if its `LEFT JOIN` or not. Default: `false` |
+| *$add_prefix* | `bool` | Flag that inidicates if DB prefix should be added at the beginning of the statement. Default: `true` |
+
+Usage sample:
+```php
+$builder->select( 'a.*' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'a.id',
+            'key_b' => 'b.table_a_id',
+        ],
+    ] );
+```
+
+#### Join Arguments
+
+There are multiple ways to join two tables using this statement:
+
+1. Using columns within 2 different tables:
+
+By creating a subarray with the keys `key_a` and `key_b`, the builder will create the join using 2 column names, see an example:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'a.id',
+            'key_b' => 'b.table_a_id',
+        ],
+    ] );
+```
+
+2. Using a given value:
+
+By creating a subarray with the keys `key` and `value`, the builder will create the join using a given value:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key'   => 'b.id',
+            'value' => $id,
+        ],
+    ] );
+```
+
+3. Using a raw join statement:
+
+By creating a subarray with the key `raw` the builder will create the join using a raw statement:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'raw' => 'b.table_a_id = a.id',
+        ],
+    ] );
+```
+
+#### Join Operator
+
+The join argument operator can be changed from the default (`=`) by adding the key `operator`, see an example:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'a.id',
+            'operator' => '<>',
+            'key_b' => 'b.table_a_id',
+        ],
+    ] );
+```
+
+#### Multiple Arguments
+
+Multiple join arguments can be used within an statement, see an example:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'a.id',
+            'key_b' => 'b.table_a_id',
+        ],
+        [
+            'key'   => 'b.id',
+            'value' => $id,
+        ],
+    ] );
+```
+
+The joint within an argument can be changed from the default (`AND`) by adding the key `joint`, see an example:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'a.id',
+            'key_b' => 'b.table_a_id',
+        ],
+        [
+            'key'   => 'b.id',
+            'value' => $id,
+            'joint' => 'OR',
+        ],
+    ] );
+```
