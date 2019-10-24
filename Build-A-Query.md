@@ -19,6 +19,17 @@ $builder = QueryBuilder::create()
 ***
 
 ## Build Statements
+* [Select](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#select-statement)
+* [From](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#from-statement)
+* [Join](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#join-statement)
+* [Where](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#where-statement)
+* [Keywords](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#keywords-statement)
+* [Group By](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#group-by-statement)
+* [Having](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#having-statement)
+* [Order By](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#order-by-statement)
+* [Limit and Offset](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query#limit-and-offset-statements)
+
+***
 
 ### Select Statement
 
