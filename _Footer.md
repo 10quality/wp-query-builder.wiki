@@ -1,1 +1,1 @@
-(c) 2019 10 Quality
+(c) 2019 - [10 Quality](https://www.10quality.com/)
