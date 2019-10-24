@@ -4,3 +4,4 @@
   * [Build Statements](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query)
   * [Sanitization](https://github.com/10quality/wp-query-builder/wiki/Sanitize)
   * [Results](https://github.com/10quality/wp-query-builder/wiki/Query-Results)
+  * [Hooks](https://github.com/10quality/wp-query-builder/wiki/Query-Hooks)
