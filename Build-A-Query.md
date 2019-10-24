@@ -179,3 +179,80 @@ $builder->select( 'a.id' )
         ],
     ] );
 ```
+
+### Where Statement
+
+`where( $args )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$args* | `array` | Where arguments. A collection of where statements |
+
+#### Where Arguments
+
+The array key within the arguments identifies the column to which the statement will be applied, see an example:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->where( [
+        'a.id' => $id
+    ] );
+```
+
+#### Multiple Where Arguments
+
+Where supports multiple arguments as the parameter.
+
+If the statement is a simple comparison with a value, use the example provided above. Otherwise, convert it to an array to specify a variety in the statement.
+
+Usage sample:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`, table_b as `b`' )
+    ->where( [
+        'a.id' => $id,
+        'a.type_id' => [
+            'key' => 'b.id',
+        ],
+    ] );
+```
+
+#### Where Argument Operator
+
+Provide a subarray on the argument with the subkey `operator` to change the default comparisson operator (default is `=`), see an example:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`, table_b as `b`' )
+    ->where( [
+        'a.id' => [
+            'operator' => '<>',
+            'value'    => $id,
+        ],
+    ] );
+```
+
+#### Where Argument Joint
+
+Provide a subarray on the argument with the subkey `joint` to change the default joint (default is `AND`), see an example:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->where( [
+        'a.id' => $id,
+        'a.type_id' => [
+            'joint' => 'OR',
+            'value' => $type_id,
+        ],
+    ] );
+```
+
+#### Where Raw Argument
+
+Specify an argument with key name `raw` to provide a raw statement:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`, table_b as `b`' )
+    ->where( [
+        'raw' => 'a.type_id = b.id',
+    ] );
+```
