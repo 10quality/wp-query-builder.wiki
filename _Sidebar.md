@@ -1,0 +1,1 @@
+[Install](https://github.com/10quality/wp-query-builder/wiki/Install)
