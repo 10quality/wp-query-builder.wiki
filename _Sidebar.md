@@ -7,3 +7,4 @@
   * [Hooks](https://github.com/10quality/wp-query-builder/wiki/Query-Hooks)
 * [Data Model](https://github.com/10quality/wp-query-builder/wiki/Data-Model)
   * [Handling Methods](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model)
+  * [Hooks](https://github.com/10quality/wp-query-builder/wiki/Data-Model-Hooks)
