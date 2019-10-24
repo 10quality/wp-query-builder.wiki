@@ -2,6 +2,16 @@ List of static and public methods to handle a model extended from the [DataModel
 
 *NOTE:* Samples in this article will be consistent with the model shown in the data model's wiki article.
 
+* [Find](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#find)
+* [Where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#where)
+* [Find where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#find-where)
+* [Insert](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#insert)
+* [Save](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#save)
+* [Delete](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#delete)
+* [Delete where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#delete-where)
+* [Count](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#count)
+* [Builder](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#builder)
+
 ***
 
 ## Insert
