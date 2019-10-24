@@ -5,3 +5,4 @@
   * [Sanitization](https://github.com/10quality/wp-query-builder/wiki/Sanitize)
   * [Results](https://github.com/10quality/wp-query-builder/wiki/Query-Results)
   * [Hooks](https://github.com/10quality/wp-query-builder/wiki/Query-Hooks)
+* [Data Model](https://github.com/10quality/wp-query-builder/wiki/Data-Model)
