@@ -16,6 +16,8 @@ $builder = QueryBuilder::create()
     ->from( 'table_name' );
 ```
 
+***
+
 ## Build Statements
 
 ### Select Statement
@@ -32,6 +34,8 @@ $builder->select( 'column_a' )
     ->select( 'min(column_b) as `minimum`' )
     ->select( 'case column_a = 1 then column_b else table_b.id end as `case`' );
 ```
+
+***
 
 ### From Statement
 
@@ -55,6 +59,8 @@ $builder->select( 'tc.*' )
     ->from( $other_prefix . 'table_c as `tc`', false );
 ```
 *NOTE:* The previous statement will not add the prefix to `table_c`, instead, it is using a variable containing other custom prefix. For example, if `$other_prefix` value is *other_*, the table name used in the built query would be `other_table_c`.
+
+***
 
 ### Join Statement
 
@@ -180,6 +186,8 @@ $builder->select( 'a.id' )
     ] );
 ```
 
+***
+
 ### Where Statement
 
 `where( $args )`
@@ -257,6 +265,8 @@ $builder->select( '*' )
     ] );
 ```
 
+***
+
 ### Keywords Statement
 
 This statement generates a *where* statement suited for keyword searches.
@@ -277,6 +287,8 @@ $builder->select( '*' )
     ->keywords( $keywords, [ 'a.name', 'a.description' ] );
 ```
 
+***
+
 ### Group By Statement
 
 `group_by( $statement )`
@@ -292,6 +304,8 @@ $builder->select( '*' )
     ->group_by( 'a.id' )
     ->group_by( 'a.type_id' );
 ```
+
+***
 
 ### Having Statement
 
@@ -309,6 +323,8 @@ $builder->select( '*' )
     ->having( 'count(a.id) > 1' );
 ```
 
+***
+
 ### Order By Statement
 
 `order_by( $key, $direction = 'ASC' )`
@@ -325,6 +341,8 @@ $builder->select( '*' )
     ->order_by( 'a.name' )
     ->order_by( 'a.id', 'DESC' );
 ```
+
+***
 
 ### Limit and Offset Statements
 
