@@ -1,0 +1,99 @@
+The [QueryBuilder](https://github.com/10quality/wp-query-builder/wiki/Query-Builder) class provides multiple methods to retrieve results.
+
+These methods can be used, chained, in conjunction with the [build ones](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query).
+
+## Get Results
+
+`get( $output = OBJECT, $callable_mapping = null )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$output * | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
+| *$callable_mapping * | `callable` | Callable used to map results to custom classes. Default: `null` |
+
+*Returns*: `array` collection.
+
+Usage sample:
+```php
+$results = $builder::create()
+    ->select( '*' )
+    ->from( 'table_a' )
+    ->get();
+```
+
+*NOTE:* The results in the sample above will be returned as a collection of objects.
+
+### Output and mapping
+
+Use `$output` and `$callable_mapping` parameters to change the way results are returned, see an example:
+```php
+$results = $builder::create()
+    ->select( '*' )
+    ->from( 'table_a' )
+    ->get( ARRAY_A, function( $row ) {
+        return new MyCustomModel( $row );
+    } );
+```
+
+The example above will return the results as a collection of arrays, where each collection will have as keys the column names of the result attached with values. Additionally, the mapping callback is used to map each row returned to a custom data model class called `MyCustomModel`.
+
+## First Row
+
+`first( $output = OBJECT )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$output * | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
+
+*Returns*: `mixed` The first record found in the query results.
+
+Usage sample:
+```php
+$row= $builder::create()
+    ->select( '*' )
+    ->from( 'table_a' )
+    ->first();
+```
+
+## Return A Single Value
+
+`value( $x = 0, $y = 0 )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$x* | `int` | Column number/index of the value to return. Default: `0` |
+| *$y* | `int` | Row number/index of the value to return. Default: `0` |
+
+*Returns*: `mixed` The single value requested.
+
+Usage samples:
+```php
+$first_id = $builder::create()
+    ->select( 'a.id, a.name' )
+    ->from( 'table_a' )
+    ->value();
+
+$first_name = $builder::create()
+    ->select( 'a.id, a.name' )
+    ->from( 'table_a' )
+    ->value( 1 );
+```
+
+## Count
+
+`count( $column = 1, $bypass_limit = true )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$column * | `int` | Column index. Defulat: `1` |
+| *$bypass_limit * | `bool` | Flag that indicates if limit and offset should not be considered in count. Default: `true` |
+
+*Returns*: `int` Counted records value.
+
+Usage sample:
+```php
+$count = $builder::create()
+    ->select( '*' )
+    ->from( 'table_a' )
+    ->count();
+```
