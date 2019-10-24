@@ -1,3 +1,3 @@
-[Home](https://github.com/10quality/wp-query-builder/wiki)
-[Install](https://github.com/10quality/wp-query-builder/wiki/Install)
-[Query Builder](https://github.com/10quality/wp-query-builder/wiki/Query-Builder)
+* [Home](https://github.com/10quality/wp-query-builder/wiki)
+* [Install](https://github.com/10quality/wp-query-builder/wiki/Install)
+* [Query Builder](https://github.com/10quality/wp-query-builder/wiki/Query-Builder)
