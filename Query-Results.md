@@ -8,8 +8,8 @@ These methods can be used, chained, in conjunction with the [build ones](https:/
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| *$output * | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
-| *$callable_mapping * | `callable` | Callable used to map results to custom classes. Default: `null` |
+| *$output* | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
+| *$callable_mapping* | `callable` | Callable used to map results to custom classes. Default: `null` |
 
 *Returns*: `array` collection.
 
@@ -43,7 +43,7 @@ The example above will return the results as a collection of arrays, where each 
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| *$output * | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
+| *$output* | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
 
 *Returns*: `mixed` The first record found in the query results.
 
@@ -85,8 +85,8 @@ $first_name = $builder::create()
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| *$column * | `int` | Column index. Defulat: `1` |
-| *$bypass_limit * | `bool` | Flag that indicates if limit and offset should not be considered in count. Default: `true` |
+| *$column* | `int` | Column index. Defulat: `1` |
+| *$bypass_limit* | `bool` | Flag that indicates if limit and offset should not be considered in count. Default: `true` |
 
 *Returns*: `int` Counted records value.
 
