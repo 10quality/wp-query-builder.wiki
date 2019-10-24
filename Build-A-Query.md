@@ -256,3 +256,95 @@ $builder->select( '*' )
         'raw' => 'a.type_id = b.id',
     ] );
 ```
+
+### Keywords Statement
+
+This statement generates a *where* statement suited for keyword searches.
+
+`keywords( $keywords, $columns, $separator = ' ' )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$keywords* | `string` | Searched keywords as a string. |
+| *$columns* | `array` | List of columns where to search for the keywords. |
+| *$separator* | `string` | String character that separates the words within the string. Default: `' '` |
+
+Usage sample:
+```php
+$keywords = 'typed search';
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->keywords( $keywords, [ 'a.name', 'a.description' ] );
+```
+
+### Group By Statement
+
+`group_by( $statement )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$statement * | `string` | Group by SQL statement. |
+
+Usage sample:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->group_by( 'a.id' )
+    ->group_by( 'a.type_id' );
+```
+
+### Having Statement
+
+`having( $statement )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$statement * | `string` | Group by SQL statement. |
+
+Usage sample:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->group_by( 'a.id' )
+    ->having( 'count(a.id) > 1' );
+```
+
+### Order By Statement
+
+`order_by( $key, $direction = 'ASC' )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$key* | `string` | Order by SQL statement. |
+| *$direction * | `string` | Order direction (`ASC` or `DESC`). Default: `'ASC'` |
+
+Usage sample:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->order_by( 'a.name' )
+    ->order_by( 'a.id', 'DESC' );
+```
+
+### Limit and Offset Statements
+
+`limit( $limit )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$limit* | `int` | Limit value. |
+
+`offset( $offset)`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$offset* | `int` | Offset value. |
+
+Usage sample:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->limit( 10 )
+    ->offset( 2 );
+```
+
