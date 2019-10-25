@@ -12,6 +12,7 @@ The following value types will be detected and sanitization will be applied:
 
 | Type | Sanitize Method |
 | --- | --- |
+| `null` | *none*, Database `null` value is used. |
 | `int` | `absint()` |
 | `float` | `floatval()` |
 | `string` | `sanitize_text_field()` |
