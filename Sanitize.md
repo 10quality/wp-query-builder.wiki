@@ -63,3 +63,75 @@ $builder->select( 'a.id' )
 ```
 
 **NOTE**: It is recommended to remove sanitization when using `raw` statements.
+
+## Like Statement Sanitization
+
+If using `LIKE` comparison operator in queries, it will require to use `$wpdb->esc_like()` sanitization. The builder has a couple of private sanitization methods that will help with this.
+
+### Using esc_like()
+
+Use `_builder_esc_like` as **sanitize_callback** parameter, like in the following example:
+
+```php
+$builder->select( 'a.id' )
+    ->select( 'a.name' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => $search,
+            'sanitize_callback' => '_builder_esc_like',
+        ],
+    ] );
+```
+
+#### With wildcards
+
+To use `esc_like()` and append a **wildcard** at the beginning of the value use `_builder_esc_like_wild_value`, like in the following example:
+
+```php
+$builder->select( 'a.id' )
+    ->select( 'a.name' )
+    ->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => $search,
+            'sanitize_callback' => '_builder_esc_like_wild_value',
+        ],
+    ] );
+```
+
+In the example above, if `$value` has a value of `'test'`, the resulting query would be:
+```sql
+SELECT a.id,a.name FROM a WHERE a.name LIKE '%test'
+```
+
+To use `esc_like()` and append a **wildcard** at the end of the value use `_builder_esc_like_value_wild`, like in the following example:
+
+```php
+$builder->select( 'a.id' )
+    ->select( 'a.name' )
+    ->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => $search,
+            'sanitize_callback' => '_builder_esc_like_value_wild',
+        ],
+    ] );
+```
+
+And to use `esc_like()` and append a **wildcard** at both ends of the value use `_builder_esc_like_wild_wild`, like in the following example:
+
+```php
+$builder->select( 'a.id' )
+    ->select( 'a.name' )
+    ->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => $search,
+            'sanitize_callback' => '_builder_esc_like_wild_wild',
+        ],
+    ] );
+```
