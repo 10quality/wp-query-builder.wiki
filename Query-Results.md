@@ -4,12 +4,13 @@ These methods can be used, chained, in conjunction with the [build ones](https:/
 
 ## Get Results
 
-`get( $output = OBJECT, $callable_mapping = null )`
+`get( $output = OBJECT, $callable_mapping = null, $calc_rows = false )`
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | *$output* | `int` | Type of output to return. See `$wpdb` [documentation](https://codex.wordpress.org/Class_Reference/wpdb). Default: `OBJECT` |
 | *$callable_mapping* | `callable` | Callable used to map results to custom classes. Default: `null` |
+| *$calc_rows* | `bool` | Flag used to indicate if the query should include `SQL_CALC_FOUND_ROWS` for easy row count calculations. Default: `false` |
 
 *Returns*: `array` collection.
 
@@ -79,6 +80,28 @@ $first_name = $builder::create()
     ->value( 1 );
 ```
 
+## Get column values
+
+`col( $x = 0, $callable_mapping = null )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$x* | `int` | Column index. Default: `0` |
+| *$calc_rows* | `bool` | Flag used to indicate if the query should include `SQL_CALC_FOUND_ROWS` for easy row count calculations. Default: `false` |
+
+*Returns*: `array` collection.
+
+Usage sample:
+```php
+$results = $builder::create()
+    ->select( 'id' )
+    ->select( 'name' )
+    ->from( 'table_a' )
+    ->col();
+```
+
+*NOTE:* The results in the sample above will return an array with all the values from the column with index `0` (column `id` in the query).
+
 ## Count
 
 `count( $column = 1, $bypass_limit = true )`
@@ -96,4 +119,19 @@ $count = $builder::create()
     ->select( '*' )
     ->from( 'table_a' )
     ->count();
+```
+
+## Rows found
+
+`rows_found()`
+
+*Returns*: `int` Number of rows found in the previous query (`get()` and `col()`), only if `SQL_CALC_FOUND_ROWS` is used and is supported.
+
+Usage sample:
+```php
+$builder= $builder::create()
+    ->select( '*' )
+    ->from( 'table_a' );
+$results = $builder->get( OBJECT, null, true );
+$count = $builder->rows_found();
 ```
