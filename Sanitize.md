@@ -13,7 +13,7 @@ The following value types will be detected and sanitization will be applied:
 | Type | Sanitize Method |
 | --- | --- |
 | `null` | *none*, Database `null` value is used. |
-| `int` | `absint()` |
+| `int` | `intval()` |
 | `float` | `floatval()` |
 | `string` | `sanitize_text_field()` |
 | `array` | The array will be looped recursively, each value within will be sanitize independently. |
