@@ -4,6 +4,7 @@ List of static and public methods to handle a model extended from the [DataModel
 
 * [Find](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#find)
 * [Where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#where)
+* [All](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#all)
 * [Find where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#find-where)
 * [Insert](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#insert)
 * [Save](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#save)
@@ -96,6 +97,19 @@ $success = MyModel::delete_where( ['type_id' => 1] );
 Usage sample:
 ```php
 $models = MyModel::where( ['type_id' => 1] );
+```
+
+***
+
+## All
+
+`static::all()`
+
+*Returns*: `array` the collection with all records found.
+
+Usage sample:
+```php
+$models = MyModel::all();
 ```
 
 ***
