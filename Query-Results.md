@@ -11,6 +11,7 @@ These methods can be used, chained, in conjunction with the [build ones](https:/
 * [Count rows](https://github.com/10quality/wp-query-builder/wiki/Query-Results#count)
 * [Rows found](https://github.com/10quality/wp-query-builder/wiki/Query-Results#rows-found)
 * [Execute with no results](https://github.com/10quality/wp-query-builder/wiki/Query-Results#execute-with-no-results)
+* [Delete](https://github.com/10quality/wp-query-builder/wiki/Query-Results#delete)
 
 ## Get Results
 
@@ -171,5 +172,33 @@ $has_execured = $builder::create()->query( 'SET sql_prop = 1;' );
 
 Usage sample:
 ```php
-$has_execured = $builder::create()->raw( 'SET sql_prop = 1;' );
+$has_executed = $builder::create()->raw( 'SET sql_prop = 1;' );
+```
+
+## Delete
+
+`delete()`
+
+*Returns*: `bool` indicating if the delete statement was executed.
+
+Usage sample:
+```php
+$has_executed = $builder::create()
+    ->from( 'posts' )
+    ->where( ['ID' => $post_id] )
+    ->delete();
+```
+
+Usage with "join" sample:
+```php
+$has_executed = $builder::create()
+    ->from( 'a as table_a' )
+    ->join( 'b as table_b', [
+        [
+            'key_a' => 'table_a.b_id',
+            'key_b' => 'table_b.id',
+        ]
+    ], true )
+    ->where( ['table_b.id' => null] )
+    ->delete();
 ```
