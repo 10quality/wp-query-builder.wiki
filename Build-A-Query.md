@@ -81,7 +81,7 @@ $builder->select( 'tc.*' )
 | --- | --- | --- |
 | *$table* | `string` | Join table name. |
 | *$args* | `array` | Join arguments. A collection of arrays with different arguments |
-| *$type * | `bool` or `string` | Flag that inidicates if its `LEFT JOIN` or regular `JOIN``. Or string indicating join type (i.e. `'RIGHT'`). Default: `false` |
+| *$type* | `bool` or `string` | Flag that inidicates if its `LEFT JOIN` or regular `JOIN``. Or string indicating join type (i.e. `'RIGHT'`). Default: `false` |
 | *$add_prefix* | `bool` | Flag that inidicates if DB prefix should be added at the beginning of the statement. Default: `true` |
 
 Usage sample:
@@ -156,6 +156,38 @@ $builder->select( 'a.id' )
             'key_a' => 'a.id',
             'operator' => '<>',
             'key_b' => 'b.table_a_id',
+        ],
+    ] );
+```
+
+#### Betweem operator
+
+The between values can be defined using keys `min` and/or `max`:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key' => 'b.price',
+            'operator' => 'BETWEEN',
+            'min' => 1,
+            'max' => 10,
+        ],
+    ] );
+```
+
+Between columns can be defined using keys `key_a`, `key_b` and/or `key_c`:
+```php
+$builder->select( 'a.id' )
+    ->select( 'b.name' )
+    ->from( 'table_a as `a`' )
+    ->join( 'table_b as `b`', [
+        [
+            'key_a' => 'b.price',
+            'operator' => 'BETWEEN',
+            'key_b' => 'a.min_price',
+            'key_c' => 'a.max_price',
         ],
     ] );
 ```
@@ -281,17 +313,43 @@ $builder->select( '*' )
     ] );
 ```
 
-#### Where Argument Joint
+#### Where Argument Operator
 
-Provide a subarray on the argument with the subkey `joint` to change the default joint (default is `AND`), see an example:
+Provide a subarray on the argument with the subkey `operator` to change the default comparisson operator (default is `=`), see an example:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`, table_b as `b`' )
+    ->where( [
+        'a.id' => [
+            'operator' => '<>',
+            'value'    => $id,
+        ],
+    ] );
+```
+
+##### Between operator
+
+Between values can be defined using keys `min` and/or `max`:
 ```php
 $builder->select( '*' )
     ->from( 'table_a as `a`' )
     ->where( [
-        'a.id' => $id,
-        'a.type_id' => [
-            'joint' => 'OR',
-            'value' => $type_id,
+        'a.price' => [
+            'operator' => 'BETWEEN',
+            'min' => 1,
+            'max' => 10,
+        ],
+    ] );
+```
+Between columns can be defined using keys `key` and/or `key_b`:
+```php
+$builder->select( '*' )
+    ->from( 'table_a as `a`' )
+    ->where( [
+        'a.price' => [
+            'operator' => 'BETWEEN',
+            'key' => 'a.min_price',
+            'key_b' => 'a.max_price',
         ],
     ] );
 ```
