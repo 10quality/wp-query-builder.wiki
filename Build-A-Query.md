@@ -75,13 +75,13 @@ $builder->select( 'tc.*' )
 
 ### Join Statement
 
-`join( $table, $args, $left = false, $add_prefix = true )`
+`join( $table, $args, $type = false, $add_prefix = true )`
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | *$table* | `string` | Join table name. |
 | *$args* | `array` | Join arguments. A collection of arrays with different arguments |
-| *$left* | `bool` | Flag that inidicates if its `LEFT JOIN` or not. Default: `false` |
+| *$type * | `bool` or `string` | Flag that inidicates if its `LEFT JOIN` or regular `JOIN``. Or string indicating join type (i.e. `'RIGHT'`). Default: `false` |
 | *$add_prefix* | `bool` | Flag that inidicates if DB prefix should be added at the beginning of the statement. Default: `true` |
 
 Usage sample:
@@ -196,6 +196,37 @@ $builder->select( 'a.id' )
         ],
     ] );
 ```
+
+#### Join types
+
+The third parameter indicates the type of JOIN to build.
+
+If a `bool` value is used, the builder will either use "LEFT JOIN" when `true` and regular "JOIN" when false:
+```php
+$builder->select( 'a.*' )
+    ->from( 'table_a as `a`' )
+    // LEFT JOIN
+    ->join( 'table_b as `b`', [...], true );
+```
+
+If a `string` value is used, the builder will used the passed value to determine the type:
+```php
+$builder->select( 'a.*' )
+    ->from( 'table_a as `a`' )
+    // RIGHT OUTER JOIN (caps are not validated)
+    ->join( 'table_b as `b`', [...], 'RIGHT outer');
+```
+
+The following is the list of supported string join types:
+| String value | Join built |
+| --- | --- |
+| `` | JOIN |
+| `INNER` | INNER JOIN |
+| `LEFT` | LEFT JOIN |
+| `RIGHT` | RIGHT JOIN |
+| `CROSS` | CROSS JOIN |
+| `LEFT OUTER` | LEFT OUTER JOIN |
+| `RIGHT OUTER` | RIGHT OUTER JOIN |
 
 ***
 
