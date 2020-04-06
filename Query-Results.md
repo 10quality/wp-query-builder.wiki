@@ -2,6 +2,16 @@ The [QueryBuilder](https://github.com/10quality/wp-query-builder/wiki/Query-Buil
 
 These methods can be used, chained, in conjunction with the [build ones](https://github.com/10quality/wp-query-builder/wiki/Build-A-Query).
 
+## Content
+
+* [Get results](https://github.com/10quality/wp-query-builder/wiki/Query-Results#get-results)
+* [First row](https://github.com/10quality/wp-query-builder/wiki/Query-Results#first-row)
+* [Get column values](https://github.com/10quality/wp-query-builder/wiki/Query-Results#get-column-values)
+* [Return A Single Value](https://github.com/10quality/wp-query-builder/wiki/Query-Results#return-a-single-value)
+* [Count rows](https://github.com/10quality/wp-query-builder/wiki/Query-Results#count)
+* [Rows found](https://github.com/10quality/wp-query-builder/wiki/Query-Results#rows-found)
+* [Execute with no results](https://github.com/10quality/wp-query-builder/wiki/Query-Results#execute-with-no-results)
+
 ## Get Results
 
 `get( $output = OBJECT, $callable_mapping = null, $calc_rows = false )`
@@ -108,7 +118,7 @@ $results = $builder::create()
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| *$column* | `int` | Column index. Defulat: `1` |
+| *$column* | `int` | Column index. Default: `1` |
 | *$bypass_limit* | `bool` | Flag that indicates if limit and offset should not be considered in count. Default: `true` |
 
 *Returns*: `int` Counted records value.
@@ -134,4 +144,32 @@ $builder= $builder::create()
     ->from( 'table_a' );
 $results = $builder->get( OBJECT, null, true );
 $count = $builder->rows_found();
+```
+
+## Execute with no results
+
+`query( $sql = '' )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$sql* | `string` | Sql to execute, if empty, builder will build statements set and execute them. Default: `` |
+
+*Returns*: `bool` indicating if the statement was executed.
+
+Usage sample:
+```php
+$has_execured = $builder::create()->query( 'SET sql_prop = 1;' );
+```
+
+`raw( $sql )`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$sql* | `string` | Sql to execute. |
+
+*Returns*: `bool` indicating if the statement was executed.
+
+Usage sample:
+```php
+$has_execured = $builder::create()->raw( 'SET sql_prop = 1;' );
 ```
