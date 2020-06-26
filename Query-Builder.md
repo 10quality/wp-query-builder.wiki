@@ -1,8 +1,18 @@
-The `QueryBuilder` class allows to build up a query using its methods. It uses `$wpdb` in its core to build and execute the queries. 
+The `QueryBuilder` class allows to build up a query using its methods. It uses `$wpdb` in its core to build and execute the queries.
 
-## Instantiate
+## Global function
 
-In order to use the class, this must be instantiated into a variable; requires to use php's `use` statement at the beginning of the script:
+Start using the query builder by calling the global function `wp_query_builder()`:
+
+```php
+$builder = wp_query_builder();
+```
+
+This will return an instance of `TenQuality\WP\Database\QueryBuilder` ready to be used.
+
+## Instantiate class
+
+Alternatively, in order to use the class directly, this must be instantiated into a variable; requires to use php's `use` statement at the beginning of the script:
 
 ```php
 use TenQuality\WP\Database\QueryBuilder;
