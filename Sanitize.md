@@ -135,3 +135,47 @@ $builder->select( 'a.id' )
         ],
     ] );
 ```
+
+##### Wildcard placeholders
+
+Use the placeholder `{%}` to indicate what should be considered a wildcard in the value, for example:
+
+```php
+$builder->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => 'text{%}value',
+            'sanitize_callback' => '_builder_esc_like',
+        ],
+    ] );
+```
+
+Define custom wildcards using the array key `wildcard`, for example:
+
+```php
+$builder->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => 'text{wild}value',
+            'sanitize_callback' => '_builder_esc_like',
+            'wildcard' => '{wild}',
+        ],
+    ] );
+```
+
+Take into consideration that using `%` as the wildcard placeholder may create conflicts if needs to search for the same character, for example:
+```php
+$search_text = 'discount at %5';
+$builder->from( 'a' )
+    ->where( [
+        'a.name' => [
+            'operator' => 'LIKE',
+            'value' => str_replace( ' ', '%', $search_value ),
+            'sanitize_callback' => '_builder_esc_like',
+            'wildcard' => '%',
+        ],
+    ] );
+```
+The example above conflicts and will be returned a wrong result since the wildcard is part of the search string; to avoid the above, is recommended to stick with the default wildcard.
