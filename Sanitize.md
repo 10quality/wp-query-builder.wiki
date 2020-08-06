@@ -165,7 +165,7 @@ $builder->from( 'a' )
     ] );
 ```
 
-Take into consideration that using `%` as the wildcard placeholder may create conflicts if needs to search for the same character, for example:
+Take into consideration that using `%` as the wildcard placeholder may create conflicts:
 ```php
 $search_text = 'discount at %5';
 $builder->from( 'a' )
