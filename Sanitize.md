@@ -178,4 +178,4 @@ $builder->from( 'a' )
         ],
     ] );
 ```
-The example above conflicts and will be returned a wrong result since the wildcard is part of the search string; to avoid the above, is recommended to stick with the default wildcard.
+The example above conflicts and will return a wrong result since the wildcard is part of the search string; to avoid the above, is recommended to stick with the default wildcard.
