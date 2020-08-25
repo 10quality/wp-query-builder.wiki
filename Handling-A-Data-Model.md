@@ -8,6 +8,8 @@ List of static and public methods to handle a model extended from the [DataModel
 * [Find where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#find-where)
 * [Insert](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#insert)
 * [Save](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#save)
+* [Update](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#update)
+* [Update all](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#update-all)
 * [Delete](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#delete)
 * [Delete where](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#delete-where)
 * [Count](https://github.com/10quality/wp-query-builder/wiki/Handling-A-Data-Model#count)
@@ -182,5 +184,54 @@ Usage sample:
 $model = MyModel::find( 1 );
 if ( $model->delete() ) {
    echo 'deleted';
+}
+```
+
+***
+
+## Update
+
+Updates an instantiated model.
+
+`update( $data = [])`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$data* | `array` | The data to update in the model and database (if none is passed, the method will call to `save()`). |
+
+*Returns*: `bool`.
+
+Usage sample:
+```php
+$model = MyModel::find( 1 );
+
+// Update
+if ( $model->update( ['status' => 'active'] ) ) {
+   echo 'updated';
+}
+```
+
+***
+
+## Update All
+
+Static method that updates many records at once.
+
+`update_all( $set, $where = [])`
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| *$set* | `array` | The set data to update to all records. |
+| *$where* | `array` | Where condition to filter which records to update (optional). |
+
+*Returns*: `bool`.
+
+Usage sample (updates all records of type `cars` to status `active`):
+```php
+$success = MyModel::update_all( ['status' => 'active'], ['type' => 'cars'] );
+
+// Update
+if ( $success ) {
+   echo 'updated';
 }
 ```
