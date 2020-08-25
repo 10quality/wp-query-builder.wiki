@@ -11,6 +11,7 @@ These methods can be used, chained, in conjunction with the [build ones](https:/
 * [Count rows](https://github.com/10quality/wp-query-builder/wiki/Query-Results#count)
 * [Rows found](https://github.com/10quality/wp-query-builder/wiki/Query-Results#rows-found)
 * [Execute with no results](https://github.com/10quality/wp-query-builder/wiki/Query-Results#execute-with-no-results)
+* [Update](https://github.com/10quality/wp-query-builder/wiki/Query-Results#update)
 * [Delete](https://github.com/10quality/wp-query-builder/wiki/Query-Results#delete)
 
 ## Get Results
@@ -173,6 +174,40 @@ $has_execured = $builder::create()->query( 'SET sql_prop = 1;' );
 Usage sample:
 ```php
 $has_executed = $builder::create()->raw( 'SET sql_prop = 1;' );
+```
+
+## Update
+
+`update()`
+
+*Returns*: `bool` indicating if the update statement was executed.
+
+Usage sample:
+```php
+$has_executed = $builder::create()
+    ->from( 'posts' )
+    ->set( ['post_title' => $post_title] )
+    ->update();
+```
+
+Usage with "join" and "where" sample:
+```php
+$has_executed = $builder::create()
+    ->from( 'a as table_a' )
+    ->join( 'b as table_b', [
+        [
+            'key_a' => 'table_a.b_id',
+            'key_b' => 'table_b.id',
+        ]
+    ], true )
+    ->set( [
+        'raw' => 'table_a.child_name = table_b.name',
+        'table_a.counter' => [
+            'raw' => 'table_a.counter + 1',
+        ],
+    ] )
+    ->where( ['table_a.status' => 'active'] )
+    ->update();
 ```
 
 ## Delete
